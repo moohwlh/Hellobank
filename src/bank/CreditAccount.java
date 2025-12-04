@@ -1,5 +1,6 @@
 package bank;
-
+import bank.tx.Transaction;
+import bank.tx.TransactionType;
 public class CreditAccount extends Account {
     private final double creditLimit;
 
@@ -15,6 +16,8 @@ public class CreditAccount extends Account {
             throw new BusinessRuleViolation("Limite de crédit dépassée pour ce retrait.");
         } else {
             this.balance -= amount;
+            Transaction tx = new Transaction(TransactionType.WITHDRAW, amount, this.balance);
+            
         }
     }
     
