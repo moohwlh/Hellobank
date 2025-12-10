@@ -2,7 +2,7 @@ package bank;
 import bank.tx.Transaction;
 import bank.tx.TransactionType;
 
-public class bank {
+public class Bank {
     public void transfer(Account from, Account to, double amount) throws BusinessRuleViolation {
         //  1. VERIFICATION DES PRECONDITIONS 
         

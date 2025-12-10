@@ -10,7 +10,7 @@ public class Main {
             System.out.println("=== DÉMARRAGE DE LA BANQUE UPPA ===");
 
             // 1. Initialisation de la banque (nécessaire pour les transferts)
-            bank uppaBank = new bank();
+            Bank uppaBank = new Bank();
 
             // 2. Création des comptes
             // Compte épargne : ID "SA-101", Solde 0, Taux 5%

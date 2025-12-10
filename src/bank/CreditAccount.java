@@ -17,7 +17,7 @@ public class CreditAccount extends Account {
         } else {
             this.balance -= amount;
             Transaction tx = new Transaction(TransactionType.WITHDRAW, amount, this.balance);
-            
+            this.recordTransaction(tx);
         }
     }
     
