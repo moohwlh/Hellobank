@@ -1,14 +1,15 @@
 package bank;
-import bank.errors.*;
+
 import bank.errors.InvalidAmountException;
 import bank.errors.TransferException;
 import bank.errors.UnknownAccountException;
-import bank.tx.Transaction;
 import bank.tx.TransactionType;
+import java.util.HashMap;
+import java.util.Map;
 
 public class Bank {
-
-    private java.util.Map<String, Account> accounts = new java.util.HashMap<>();
+    // Stockage des comptes (Map)
+    private Map<String, Account> accounts = new HashMap<>();
 
     public void addAccount(Account account) {
         this.accounts.put(account.getAccountNumber(), account);
@@ -20,7 +21,7 @@ public class Bank {
             throw new InvalidAmountException("Le montant doit être positif.");
         }
 
-        // 2. Récupération des comptes (On vérifie s'ils existent dans la Map)
+        // 2. Récupération des comptes
         Account from = accounts.get(fromId);
         Account to = accounts.get(toId);
 
@@ -28,21 +29,22 @@ public class Bank {
             throw new UnknownAccountException("Compte émetteur ou destinataire introuvable.");
         }
 
-        // 3. Exécution atomique avec Logger
+        // 3. Exécution atomique
         try {
-            // On utilise les méthodes métier (plus de calculs directs ici !)
-            from.withdraw(amount); 
-            to.deposit(amount);
+            // On utilise les versions surchargées pour forcer le type TRANSFER
+            from.withdraw(amount, TransactionType.TRANSFER_OUT);
+            to.deposit(amount, TransactionType.TRANSFER_IN);
 
-            // SUCCÈS : On loggue l'info
+            // Succès
             Logger.logInfo("Transfert OK : " + amount + " de " + fromId + " vers " + toId);
 
         } catch (Exception e) {
-            // ECHEC : On loggue l'erreur
+            // Echec : On loggue et on relance l'exception
             Logger.logError("Echec transfert de " + fromId + " vers " + toId);
-            throw new TransferException("Le transfert a échoué : " + e.getMessage(), e);        
+            throw new TransferException("Erreur lors du transfert", e);
+        }
     }
-} }
+}
 /* * REPONSES AUX QUESTIONS DU TP 2  :
  * * 1. Que se passe-t-il si le retrait échoue ?
  * R: Dans notre implémentation, le "retrait" (modification du solde) ne se fait 
