@@ -1,4 +1,4 @@
-package bank;
+package bank.domain;
 
 public class CreditAccount extends Account {
     private final double creditLimit; // Ex: 500 (signifie qu'on peut descendre à -500)

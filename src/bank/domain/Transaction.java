@@ -1,4 +1,4 @@
-package bank.tx;
+package bank.domain;
 
 import java.time.LocalDateTime;
 

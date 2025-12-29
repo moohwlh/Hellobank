@@ -1,4 +1,4 @@
-package bank;
+package bank.domain;
 
 public final class SavingsAccount extends Account {
     private final double interestRate;

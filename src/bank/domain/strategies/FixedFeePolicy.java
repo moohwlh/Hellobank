@@ -1,4 +1,4 @@
-package bank.strategies;
+package bank.domain.strategies;
 
 public class FixedFeePolicy implements FeePolicy {
     private final double fee;

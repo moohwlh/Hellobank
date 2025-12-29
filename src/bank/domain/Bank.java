@@ -1,47 +1,53 @@
-package bank;
+package bank.domain;
 
-import bank.errors.InvalidAmountException;
-import bank.errors.TransferException;
-import bank.errors.UnknownAccountException;
-import bank.tx.TransactionType;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
+import bank.domain.errors.InvalidAmountException;
+import bank.domain.errors.TransferException;
+import bank.domain.errors.UnknownAccountException;
+
 public class Bank {
-    // Stockage des comptes (Map)
+    // TP6 : La Map DOIT être ici
     private Map<String, Account> accounts = new HashMap<>();
+
+    public Bank() {
+        // Constructeur vide
+    }
 
     public void addAccount(Account account) {
         this.accounts.put(account.getAccountNumber(), account);
     }
 
-    public void transfer(String fromId, String toId, double amount) {
-        // 1. Validation basique
-        if (amount <= 0) {
-            throw new InvalidAmountException("Le montant doit être positif.");
-        }
+    // TP6 : Obligatoire pour le Serializer
+    public List<Account> getAllAccounts() {
+        return new ArrayList<>(this.accounts.values());
+    }
 
-        // 2. Récupération des comptes
+    public Account getAccount(String id) {
+        return accounts.get(id);
+    }
+
+    public void transfer(String fromId, String toId, double amount) {
+        if (amount <= 0) throw new InvalidAmountException("Montant négatif");
+        
         Account from = accounts.get(fromId);
         Account to = accounts.get(toId);
 
-        if (from == null || to == null) {
-            throw new UnknownAccountException("Compte émetteur ou destinataire introuvable.");
-        }
+        if (from == null || to == null) throw new UnknownAccountException("Compte introuvable");
 
-        // 3. Exécution atomique
         try {
-            // On utilise les versions surchargées pour forcer le type TRANSFER
+            // Utilise les méthodes protégées d'Account (TP5)
             from.withdraw(amount, TransactionType.TRANSFER_OUT);
             to.deposit(amount, TransactionType.TRANSFER_IN);
-
-            // Succès
-            Logger.logInfo("Transfert OK : " + amount + " de " + fromId + " vers " + toId);
-
+            
+            // Logger (si tu l'as gardé)
+            // Logger.logInfo("Transfert OK...");
         } catch (Exception e) {
-            // Echec : On loggue et on relance l'exception
-            Logger.logError("Echec transfert de " + fromId + " vers " + toId);
-            throw new TransferException("Erreur lors du transfert", e);
+            // Logger.logError("Transfert Fail...");
+            throw new TransferException("Erreur transfert", e);
         }
     }
 }

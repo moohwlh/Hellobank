@@ -1,6 +1,8 @@
 package bank;
 
-import bank.tx.TransactionType;
+import bank.domain.BusinessAccount;
+import bank.domain.TransactionType;
+
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 

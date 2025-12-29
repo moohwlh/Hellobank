@@ -2,7 +2,9 @@ package bank;
 
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
-import bank.tx.TransactionType;
+
+import bank.domain.CreditAccount;
+import bank.domain.TransactionType;
 
 class CreditAccountTest {
 

@@ -1,10 +1,9 @@
-package bank;
+package bank.domain;
 
-import bank.strategies.FeePolicy;
-import bank.strategies.NoFeePolicy;
-import bank.observer.AccountObserver;
-import bank.tx.Transaction;
-import bank.tx.TransactionType;
+import bank.domain.observer.AccountObserver;
+import bank.domain.strategies.FeePolicy;
+import bank.domain.strategies.NoFeePolicy;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,7 +22,7 @@ public abstract class Account {
         this.accountNumber = accountNumber;
         this.balance = initialBalance;
     }
-
+  
     // --- TEMPLATE METHOD (Retrait) ---
     
     // 1. Version publique (Appelée par défaut : Type WITHDRAW)

@@ -1,4 +1,4 @@
-package bank;
+package bank.infrastructure;
 
 import java.io.IOException;
 import java.nio.file.Files;

@@ -1,7 +1,7 @@
-package bank.observer;
+package bank.domain.observer;
 
-import bank.Account;
-import bank.tx.Transaction;
+import bank.domain.Account;
+import bank.domain.Transaction;
 
 public interface AccountObserver {
     void onTransaction(Account account, Transaction transaction);

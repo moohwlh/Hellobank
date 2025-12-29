@@ -1,8 +1,8 @@
-package bank.observer;
+package bank.domain.observer;
 
-import bank.Account;
-import bank.Logger;
-import bank.tx.Transaction;
+import bank.domain.Account;
+import bank.domain.Transaction;
+import bank.infrastructure.Logger;
 
 public class AuditService implements AccountObserver {
     

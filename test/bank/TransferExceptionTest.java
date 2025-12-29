@@ -1,8 +1,12 @@
 package bank;
 
-import bank.errors.InvalidAmountException;
-import bank.errors.TransferException;
-import bank.errors.UnknownAccountException;
+import bank.domain.Account;
+import bank.domain.Bank;
+import bank.domain.SavingsAccount;
+import bank.domain.errors.InvalidAmountException;
+import bank.domain.errors.TransferException;
+import bank.domain.errors.UnknownAccountException;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

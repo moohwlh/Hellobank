@@ -1,4 +1,4 @@
-package bank.errors;
+package bank.domain.errors;
 
 public class TransferException extends RuntimeException {
     public TransferException(String message) {

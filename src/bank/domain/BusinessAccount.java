@@ -1,7 +1,4 @@
-package bank;
-
-import bank.tx.Transaction;
-import bank.tx.TransactionType;
+package bank.domain;
 
 public class BusinessAccount extends Account {
     

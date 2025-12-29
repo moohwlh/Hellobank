@@ -1,4 +1,4 @@
-package bank.strategies;
+package bank.domain.strategies;
 
 public class NoFeePolicy implements FeePolicy {
     @Override

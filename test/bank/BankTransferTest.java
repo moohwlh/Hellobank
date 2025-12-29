@@ -1,8 +1,12 @@
 package bank;
 
-import bank.errors.TransferException;
-import bank.errors.UnknownAccountException;
-import bank.tx.TransactionType;
+import bank.domain.Bank;
+import bank.domain.CreditAccount;
+import bank.domain.SavingsAccount;
+import bank.domain.TransactionType;
+import bank.domain.errors.TransferException;
+import bank.domain.errors.UnknownAccountException;
+
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
