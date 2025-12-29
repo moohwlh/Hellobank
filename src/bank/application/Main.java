@@ -6,6 +6,7 @@ import bank.domain.BankRepository;
 import bank.infrastructure.FileBankRepository;
 import bank.infrastructure.TextBankSerializer;
 import bank.infrastructure.InMemoryBankRepository;
+import bank.infrastructure.SQLiteBankRepository;
 
 import java.nio.file.Path;
 
@@ -14,11 +15,8 @@ public class Main {
         try {
             System.out.println("=== TP7 : Démarrage UPPA Bank ===");
 
-            // 1. Choix du Repository (Exercice 2 : on peut switcher facilement)
-            // Pour le fichier :
-            BankRepository repo = new FileBankRepository(Path.of("bank_tp7.txt"), new TextBankSerializer());
-            // Pour la mémoire (test) :
-            // BankRepository repo = new InMemoryBankRepository();
+           System.out.println("Utilisation de la base de données SQLite...");
+            BankRepository repo = new SQLiteBankRepository();
 
             // 2. Création et manipulation (Logique Métier)
             Bank bank = new Bank();
