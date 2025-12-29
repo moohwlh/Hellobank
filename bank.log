@@ -1,0 +1,4 @@
+[2025-12-29 11:55:27] INFO Test de log 1767005727543
+[2025-12-29 11:55:37] INFO Transfert OK : 100.0 de A100 vers B200
+[2025-12-29 11:55:37] ERROR Echec transfert de A100 vers B200
+[2025-12-29 12:01:08] ERROR Echec transfert de A100 vers B200

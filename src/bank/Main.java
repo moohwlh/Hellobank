@@ -31,7 +31,7 @@ public class Main {
             // 4. TEST DU TRANSFERT (Le plus important)
             System.out.println("\n--- Test de Transfert (100.0 de SA-101 vers CA-901) ---");
             // On utilise la classe Bank pour faire le transfert
-            uppaBank.transfer(sa1, ca1, 100.0);
+            uppaBank.transfer(sa1.getAccountNumber(), ca1.getAccountNumber(), 100.0);
 
             System.out.println("Transfert terminé.");
             System.out.println("Nouveau solde SA-101 : " + sa1.getBalance());

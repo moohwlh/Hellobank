@@ -3,7 +3,9 @@ package bank;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import bank.tx.TransactionType;
-
+import bank.errors.InvalidAmountException;
+import bank.errors.TransferException;
+import bank.errors.UnknownAccountException;
 class bankTransferTest {
 
     @Test
@@ -14,7 +16,7 @@ class bankTransferTest {
         CreditAccount dest = new CreditAccount("CA-DEST", 0.0, 500.0);    // 0€
 
         // 2. Act : On vire 100€
-        bank.transfer(source, dest, 100.0);
+        bank.transfer("SA-SRC", "CA-DEST", 100.0);
 
         // 3. Assert : Vérification des soldes
         assertEquals(400.0, source.getBalance(), "Source débitée");
@@ -34,8 +36,8 @@ class bankTransferTest {
         CreditAccount dest = new CreditAccount("CA-DEST", 0.0, 500.0);
 
         // 2. Act & Assert : On essaie de virer 100€ (Impossible car 50 < 100)
-        assertThrows(BusinessRuleViolation.class, () -> {
-            bank.transfer(source, dest, 100.0);
+        assertThrows(InvalidAmountException.class, () -> {
+            bank.transfer("SA-LOW", "CA-DEST", 100.0);
         });
 
         // 3. ATOMICITÉ : RIEN ne doit avoir changé !
@@ -58,8 +60,8 @@ class bankTransferTest {
         CreditAccount dest = new CreditAccount("CA-DEST", 0.0, 500.0);
 
         // On essaie de virer 100€ (Impossible)
-        assertThrows(BusinessRuleViolation.class, () -> {
-            bank.transfer(source, dest, 100.0);
+        assertThrows(UnknownAccountException.class, () -> {
+            bank.transfer("SA-LOW", "CA-DEST", 100.0);
         });
 
         // VERIFICATION ATOMICITÉ (Rien ne doit avoir bougé)
@@ -76,8 +78,8 @@ class bankTransferTest {
         SavingsAccount source = new SavingsAccount("SA-SRC", 500.0, 2.0);
         
         // On essaie de virer vers "null"
-        assertThrows(BusinessRuleViolation.class, () -> {
-            bank.transfer(source, null, 100.0);
+        assertThrows(TransferException.class, () -> {
+            bank.transfer("SA-SRC", null, 100.0);
         });
 
         // VERIFICATION : L'argent est-il toujours sur le compte source ?
